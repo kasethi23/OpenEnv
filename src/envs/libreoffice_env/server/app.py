@@ -25,12 +25,13 @@ from core.env_server.http_server import create_app
 
 from ..models import LibreOfficeAction, LibreOfficeObservation
 from .libreoffice_environment import LibreOfficeEnvironment
-import ConfigParser
+import os
 
-configParser = ConfigParser.RawConfigParser()   
-base_config_file_path,goal_config_file_path = r'BASE_FILE',r'GOAL_FILE'
-base_file, goal_file=configParser.read(base_config_file_path),configParser.read(goal_config_file_path)
-# Create the environment instance
+# Can retrieve Excel file paths from env variables
+base_file = os.environ.get("BASE_EXCEL")
+goal_file = os.environ.get("GOAL_EXCEL")
+
+# Create the environment instance with optional Excel file paths
 env = LibreOfficeEnvironment(base_excel=base_file, goal_excel=goal_file)
 
 # Create the app with web interface and README integration
